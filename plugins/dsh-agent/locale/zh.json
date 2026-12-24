@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent 智能体",
+    "description": "统一的项目记忆与实时桥接插件：提供 SQLite 项目记忆、用户偏好与 Skill 发布工具，同时以本机回环 HTTP/SSE 向 agent仪表盘 提供会话实时状态、Agent Leader 数据与指令下发，并支持从工作区动态装载 Leader Skill。仅监听 127.0.0.1，临时令牌鉴权。",
+    "detail": "README.md"
+  }
+}

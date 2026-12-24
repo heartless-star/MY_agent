@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>agent仪表盘</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none">
+            <path d="M18 4.2c-6.4 0-11.6 2.4-11.6 5.4v5.7c0 3 5.2 5.4 11.6 5.4s11.6-2.4 11.6-5.4V9.6c0-3-5.2-5.4-11.6-5.4Z" fill="currentColor" opacity=".92"/>
+            <ellipse cx="18" cy="9.6" rx="11.6" ry="5.4" fill="#fff" opacity=".34"/>
+            <path d="M6.4 15.3v5.7c0 3 5.2 5.4 11.6 5.4s11.6-2.4 11.6-5.4v-5.7c0 3-5.2 5.4-11.6 5.4S6.4 18.3 6.4 15.3Z" fill="#fff" opacity=".22"/>
+            <path d="M26.4 22.2v9.4l-3.3-2-3.3 2v-8.5c1.05.3 2.15.45 3.3.45s2.25-.15 3.3-.45Z" fill="#f7c35f"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">agent仪表盘</div>
+          <div class="brand-sub">AGENT DASHBOARD</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item" data-nav="dashboard" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+          <span>总览</span>
+        </button>
+        <button class="nav-item" data-nav="projects" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v15.5H6.5A2.5 2.5 0 0 0 4 22V6.5Z"/><path d="M4 6.5v13"/><path d="M8 8.5h7"/><path d="M8 12.5h5"/></svg>
+          <span>项目记忆</span>
+          <span class="nav-count" id="nav-project-count">0</span>
+        </button>
+        <button class="nav-item" data-nav="preferences" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+          <span>用户偏好</span>
+          <span class="nav-count" id="nav-pref-count">0</span>
+        </button>
+        <button class="nav-item" data-nav="tech" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg>
+          <span>技术栈</span>
+          <span class="nav-count" id="nav-tech-count">0</span>
+        </button>
+        <button class="nav-item" data-nav="skills" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.3 5.3L20 10.5l-5.7 2.2L12 18l-2.3-5.3L4 10.5l5.7-2.2L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg>
+          <span>Skills</span>
+          <span class="nav-count" id="nav-skill-count">0</span>
+        </button>
+        <button class="nav-item" data-nav="dsh" type="button">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></svg>
+          <span>DSH 实时</span>
+          <span class="nav-count" id="nav-dsh-count">—</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-row">
+          <span class="status-dot"></span>
+          <span>本地 SQLite 已连接</span>
+        </div>
+        <div class="sidebar-path" id="sidebar-db-path" title="数据库路径">D:\My_agent\memory\project-memory.sqlite3</div>
+        <div class="sidebar-dsh" title="DSH 实时桥接状态">
+          <span class="status-dot wait" id="sidebar-dsh-dot"></span>
+          <span id="sidebar-dsh-label">DSH 检测中…</span>
+        </div>
+        <button class="sidebar-link" id="open-data-folder" data-action="open-data-folder" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+          打开数据目录
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="theme-toggle" type="button" title="切换主题">
+          <span class="theme-icon" id="theme-icon">☾</span>
+          <span id="theme-label">深色模式</span>
+        </button>
+        <span class="version-tag">v{{ app_version }}</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="eyebrow" id="page-eyebrow">WORKSPACE</p>
+          <h1 id="page-title">总览</h1>
+          <p class="page-subtitle" id="page-subtitle">查看项目记忆库与已发布 Skill 的整体状态</p>
+        </div>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+      <div id="view" class="view" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span><span>正在读取数据…</span></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script>
+    window.__APP_TOKEN__ = {{ token|tojson }};
+    window.__APP_BOOT__ = {{ boot|tojson }};
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

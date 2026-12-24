@@ -1,0 +1,21 @@
+- insert:
+    - id: local-agent
+      name: '@local/dsh-agent'
+      config:
+        dbPath: 'D:/My_agent/memory/project-memory.sqlite3'
+        skillsDir: 'D:/My_agent/memory/skills'
+        providerName: 'project-memory'
+        maxDetailChars: 20000
+        defaultSearchLimit: 5
+        port: 0
+        discoveryFile: 'D:/My_agent/memory/dsh-bridge.json'
+        leaderSkillFile: 'D:/My_agent/skills/leader/SKILL.md'
+        workerSkillFile: 'D:/My_agent/skills/worker/SKILL.md'
+        autoCompactEnabled: true
+        autoCompactThreshold: 0.6
+        autoCompactDelayMs: 700
+        refreshMs: 2000
+        maxEvents: 80
+        bodyLimitBytes: 65536
+        refreshTimeoutMs: 5000
+        actionTimeoutMs: 30000

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Agent intelligence",
+    "description": "Unified project-memory and live-bridge plugin: SQLite project memory, user preferences and curated skill publishing tools, plus a loopback HTTP/SSE bridge for live DSH session state, Agent Leader data, commands and dynamic workspace Leader Skill loading. Loopback only with an ephemeral token.",
+    "detail": "README.md"
+  }
+}

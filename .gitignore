@@ -1,0 +1,13 @@
+node_modules/
+memory/*.sqlite3
+memory/*.sqlite3-*
+memory/backups/
+memory/skills/
+memory/dsh-bridge.json
+*.tmp
+*.log
+__pycache__/
+memory-studio/build/
+memory-studio/.webview/
+memory-studio/.testdata/
+memory-studio/dist/
